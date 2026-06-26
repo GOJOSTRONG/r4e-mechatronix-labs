@@ -46,15 +46,15 @@ jobs:
 
       - name: Rename APK file
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/ELIE-OCR-v${{ steps.version.outputs.version }}-build${{ github.run_number }}.apk
+          cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/R4E-Mechatronix-OCR-v${{ steps.version.outputs.version }}-build${{ github.run_number }}.apk
 
       - name: Create GitHub Release with APK
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.version.outputs.version }}-build${{ github.run_number }}
-          name: "ELIE OCR v${{ steps.version.outputs.version }} (Build #${{ github.run_number }})"
+          name: "R4E Mechatronix OCR v${{ steps.version.outputs.version }} (Build #${{ github.run_number }})"
           body: |
-            ## ELIE OCR Testing App v${{ steps.version.outputs.version }}
+            ## R4E Mechatronix OCR Testing App v${{ steps.version.outputs.version }}
             
             **Build:** #${{ github.run_number }}
             **Commit:** ${{ github.sha }}
@@ -65,8 +65,8 @@ jobs:
             - Save/Export recognized text to local device folder.
             
             ### 📱 Download & Install
-            - Download the **Android APK** (`ELIE-OCR-v${{ steps.version.outputs.version }}-build${{ github.run_number }}.apk`) below to install directly on your device.
-          files: build/app/outputs/flutter-apk/ELIE-OCR-v${{ steps.version.outputs.version }}-build${{ github.run_number }}.apk
+            - Download the **Android APK** (`R4E-Mechatronix-OCR-v${{ steps.version.outputs.version }}-build${{ github.run_number }}.apk`) below to install directly on your device.
+          files: build/app/outputs/flutter-apk/R4E-Mechatronix-OCR-v${{ steps.version.outputs.version }}-build${{ github.run_number }}.apk
           draft: false
           prerelease: false
         env:
