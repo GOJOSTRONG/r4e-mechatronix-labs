@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/text_recognition_screen.dart';
+import 'screens/home_navigation_screen.dart';
 
 void main() {
   runApp(const R4EMechatronixApp());
@@ -11,7 +11,7 @@ class R4EMechatronixApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'R4E Mechatronix OCR',
+      title: 'R4E Mechatronix Labs',
       theme: ThemeData(
         brightness: Brightness.light,
         primarySwatch: Colors.teal,
@@ -23,7 +23,7 @@ class R4EMechatronixApp extends StatelessWidget {
         useMaterial3: true,
       ),
       themeMode: ThemeMode.system,
-      home: const TextRecognitionScreen(),
+      home: const HomeNavigationScreen(),
     );
   }
 }
