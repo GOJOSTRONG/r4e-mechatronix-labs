@@ -1,0 +1,88 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate.log
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The GMD TLS signfile
+key.properties
+
+# Android Studio will pack this file into APK
+android/key.properties
+
+# Visual Studio Code related
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.flutter-plugins-dependencies
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/flutter_plugins.cmake
+**/ios/GeneratedPluginRegistrant.h
+**/ios/GeneratedPluginRegistrant.m
+**/linux/flutter/generated_plugin_registrant.cc
+**/linux/flutter/generated_plugin_registrant.h
+**/linux/flutter/generated_plugins.cmake
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+**/windows/flutter/generated_plugin_registrant.cc
+**/windows/flutter/generated_plugin_registrant.h
+**/windows/flutter/generated_plugins.cmake
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Web related
+.web_entrypoint.sh
+.web_plugins
+
+# Symbolised crash reports
+*.sym
+
+# Obfuscation map
+app.*.symbols
+
+# Android Bundle mapping
+bundle.*-map.txt
+
+# Windows build artefacts
+/windows/flutter/ephemeral/
+
+# macOS build artefacts
+/macos/Flutter/ephemeral/
+
+# Python Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local settings
+.env
+
+# ==========================================
+# AI in Motion Large Assets Exclusion
+# ==========================================
+# The Virtual Sessions folder contains 1.7GB of PPTX/PDF presentations and EXE software.
+# Do NOT upload this to GitHub to prevent push failures due to file size limits.
+/Virtual Sessions/
+*.pptx
+*.exe

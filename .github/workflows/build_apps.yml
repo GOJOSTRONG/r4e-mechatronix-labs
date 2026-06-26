@@ -1,0 +1,73 @@
+name: Build Flutter App (Android & iOS)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_android:
+    name: Build Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.3'
+          channel: 'stable'
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Get version from pubspec
+        id: version
+        run: |
+          VERSION=$(grep 'version:' pubspec.yaml | sed 's/version: //' | sed 's/+.*//')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Building version: $VERSION"
+
+      - name: Rename APK file
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/ELIE-OCR-v${{ steps.version.outputs.version }}-build${{ github.run_number }}.apk
+
+      - name: Create GitHub Release with APK
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ steps.version.outputs.version }}-build${{ github.run_number }}
+          name: "ELIE OCR v${{ steps.version.outputs.version }} (Build #${{ github.run_number }})"
+          body: |
+            ## ELIE OCR Testing App v${{ steps.version.outputs.version }}
+            
+            **Build:** #${{ github.run_number }}
+            **Commit:** ${{ github.sha }}
+            
+            ### 🚀 Features Included:
+            - Google ML Kit Text Recognition (OCR) live scanning.
+            - Local clipboard copy.
+            - Save/Export recognized text to local device folder.
+            
+            ### 📱 Download & Install
+            - Download the **Android APK** (`ELIE-OCR-v${{ steps.version.outputs.version }}-build${{ github.run_number }}.apk`) below to install directly on your device.
+          files: build/app/outputs/flutter-apk/ELIE-OCR-v${{ steps.version.outputs.version }}-build${{ github.run_number }}.apk
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
